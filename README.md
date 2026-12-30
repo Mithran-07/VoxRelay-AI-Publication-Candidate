@@ -2,7 +2,7 @@
 
 > **Snapshot status** · Frozen implementation commit `8417ed9` (`03-implementation` tree `d525c5a958eaae7bd8888051d65860efde8b5c9b`, lockfile SHA-256 `499a193570a7b3a4989602f945c700bb5dd25ef10a3f2ab41c779cd37b8b7597`).
 > **Joint `CP8`**: `PASS_WITH_LIMITATIONS` under [ADR-014](DECISIONS.md#adr-014--frozen-implementation-acceptance-with-external-provider-limitations) · **`E101` written package**: `PASS` · **`E102` / `CP10` LangSmith trace pair**: `PASS_WITH_LIMITATIONS` (2 private synthetic AWS root traces captured; `0` Gemini calls; `$0.00` extra spend).
-> **Demo video (`F111`) & final joint acceptance (`V112`)**: Pending — the final demonstration video is currently undergoing voiceover replacement, and final acceptance has not yet been completed. Optional frontend UI remains deferred.
+> **Demo video (`F111`) & final acceptance (`V112`)**: [Watch the 3-minute demonstration](https://drive.google.com/file/d/150MzB9j06YT3SjzUVT1_hr4KzWxDn7-Q/view?usp=share_link) (`demo-final.mp4`, `180 s`, `1920×1080`, `30 fps`, AAC `48 kHz`, `-16.0 LUFS`, `35` captions; technical conformance verified, `$0` extra spend). Owner end-to-end listening confirmation, timed 20-minute rehearsal, LangSmith reviewer-access choice, and final `V112` review disposition remain pending. Optional frontend UI remains deferred.
 
 ---
 
@@ -320,7 +320,7 @@ The verified single-page A4 integration design covers booking-platform REST APIs
 
 Large media binaries are intentionally kept out of Git history.
 
-- **Hosted 3-minute demo video**: *Pending — the final demonstration video is currently undergoing voiceover replacement. The final demo link will be added here after video acceptance.*
+- **3-minute demo video**: [Watch the 3-minute demonstration](https://drive.google.com/file/d/150MzB9j06YT3SjzUVT1_hr4KzWxDn7-Q/view?usp=share_link) (`demo-final.mp4`, `180 s`, `1920×1080`, `30 fps`, H.264 / AAC `48 kHz`, `-16.0 LUFS`, Siri Natural Riya voiceover, `35` updated captions, full decode with zero errors, SHA-256 `73986debcaa0b219c73ad9ea51c36e3f643dd14d1bcedc993ef915eb3ba51b22`). *Mock data and text simulation only.*
 - **Storyboard & narration reference**: [05-submission/demo-video-notes.md](05-submission/demo-video-notes.md)
 - **20-minute technical review prep**: [05-submission/review-prep-20min.md](05-submission/review-prep-20min.md)
 

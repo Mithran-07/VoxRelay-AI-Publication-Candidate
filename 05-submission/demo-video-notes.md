@@ -1,6 +1,6 @@
 # VoxRelay AI — Three-Minute Demo Video Storyboard & Narration Script
 
-> **Status**: Script & storyboard reference (`E102` LangSmith trace pair is **`PASS_WITH_LIMITATIONS`** — 2 private synthetic AWS root spans captured; final replacement-voiceover video delivery & owner approval under `F111` are **pending**). Joint `CP8` closed as **`PASS_WITH_LIMITATIONS`** under **ADR-014**; optional `CP9` remains deferred.
+> **Status**: Script & storyboard reference (`E102` LangSmith trace pair is **`PASS_WITH_LIMITATIONS`** — 2 private synthetic AWS root spans captured; final video [Watch the 3-minute demonstration](https://drive.google.com/file/d/150MzB9j06YT3SjzUVT1_hr4KzWxDn7-Q/view?usp=share_link) rendered & uploaded at `180.000 s`, `1920×1080`, `30 fps`, AAC `48 kHz`, `-16.0 LUFS`, `35` captions; owner listening confirmation & timed rehearsal remain pending). Joint `CP8` closed as **`PASS_WITH_LIMITATIONS`** under **ADR-014**; optional `CP9` remains deferred.
 > **Target Runtime**: **<= 180 seconds (2:55 recommended buffer)** · Resolution: `1920x1080` · Audio: clear narration, zero secrets/`.env` values on screen.
 
 ---
