@@ -1,0 +1,14 @@
+Live 8-Case Application Workflow (r2) · Candidate 57c677bc8b7235f3ad6acc83ea16d548e1e10696
+Tree: 777fc92d142a13ee352c6f7a010a377f8457b3b4
+Start: 2026-12-30T12:00:20Z
+TC01 awaiting_key Initial mock booking awaiting customer confirmation. audit 2
+Isolated namespaces removed exercise
+TC02 complete No answer. The visit remains unconfirmed. audit 3
+Isolated namespaces removed exercise
+Preflight 1187 usage {'input_tokens': 747, 'output_tokens': 130, 'total_tokens': 877, 'input_token_details': {'cache_read': 0}}
+TC03 paused The customer is unavailable for the confirmed time, so the visit is on hold. audit 3
+Isolated namespaces removed exercise
+Isolated namespaces removed exercise
+Requests {'countTokens': 2, 'generateContent': 2}
+Evaluation stopped (AssertionError).
+Exit 1 (2026-12-30T12:00:28Z)

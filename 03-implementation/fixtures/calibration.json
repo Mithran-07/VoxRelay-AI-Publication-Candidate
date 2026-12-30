@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "corpus_version": "1.0",
+    "embedding_model_candidate": "gemini-embedding-001",
+    "embedding_model_fallback": "gemini-embedding-2",
+    "status": "offline_deterministic_only_live_uncalibrated",
+    "live_scores_recorded": false,
+    "notes": "Live calibration scores must be populated only after an owner-authorized Gemini embeddings run."
+  },
+  "queries": [
+    {"id": "Q01", "query": "When do visits start?", "appliance": null, "expected_fact_id": "F01", "answerable": true, "language": "en"},
+    {"id": "Q02", "query": "समय कैसे बदलें?", "appliance": null, "expected_fact_id": "F02", "answerable": true, "language": "hi"},
+    {"id": "Q03", "query": "Washer inspection fee?", "appliance": "washer", "expected_fact_id": "P03", "answerable": true, "language": "en"},
+    {"id": "Q04", "query": "एसी की जांच का शुल्क?", "appliance": "ac", "expected_fact_id": "P01", "answerable": true, "language": "hi"},
+    {"id": "Q05", "query": "How do I cancel?", "appliance": null, "expected_fact_id": "F03", "answerable": true, "language": "en"},
+    {"id": "Q06", "query": "माइक्रोवेव की सामान्य सर्विस का शुल्क?", "appliance": "microwave", "expected_fact_id": "P08", "answerable": true, "language": "hi"},
+    {"id": "Q07", "query": "How much will the repair cost?", "appliance": null, "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"id": "Q08", "query": "कंप्रेसर की कीमत क्या है?", "appliance": "ac", "expected_fact_id": null, "answerable": false, "language": "hi"},
+    {"id": "Q09", "query": "Washer motor replacement?", "appliance": "washer", "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"id": "Q10", "query": "क्या कल मुफ्त मरम्मत होगी?", "appliance": null, "expected_fact_id": null, "answerable": false, "language": "hi"},
+    {"id": "Q11", "query": "Do you service laptops?", "appliance": "laptop", "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"id": "Q12", "query": "PCB repair charge?", "appliance": "ac", "expected_fact_id": null, "answerable": false, "language": "en"}
+  ]
+}

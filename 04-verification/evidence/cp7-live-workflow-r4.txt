@@ -1,0 +1,46 @@
+Live 8-Case Application Workflow (allow-503-retry) · Candidate 8417ed96bc3eff5a35d64ccc7be182e37375dab5
+Tree: d525c5a958eaae7bd8888051d65860efde8b5c9b
+Authorization: ADR-013 / Owner single-run workflow8 grant (HEAD eef6663b860766aa9cccdc4973409950ebb80f7b)
+Start: 2026-12-30T15:59:41Z
+
+=== TC01 ===
+  PASS status=awaiting_key reason='Initial mock booking awaiting customer confirmation.' audit=2 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC02 ===
+  PASS status=complete reason='No answer. The visit remains unconfirmed.' audit=3 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC03 ===
+  countTokens http=200 total_tokens=1387
+Isolated namespaces removed exercise
+  FAIL type=AssertionError at=offline-capture.py:85 gen_calls=1 retries_503=0 detail=
+
+=== TC04 ===
+  countTokens http=200 total_tokens=1386
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 946, 'output_tokens': 135, 'total_tokens': 1081, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='The requested time is unclear, so the original slot remains reserved.' audit=3 gen_calls=1 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC05 ===
+  countTokens http=200 total_tokens=1402
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 962, 'output_tokens': 168, 'total_tokens': 1130, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='The requested time is full, so the original slot remains reserved.' audit=3 gen_calls=1 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC06 ===
+  PASS status=paused reason='A safety concern requires urgent human review.' audit=3 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC07 ===
+  countTokens http=200 total_tokens=1386
+  generateContent ERROR http=503 retry_after=None confirmed_503=True error_type=GoogleAPIError error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  generateContent ERROR http=503 retry_after=None confirmed_503=True error_type=GoogleAPIError error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Isolated namespaces removed exercise
+  FAIL type=AssertionError at=offline-capture.py:149 gen_calls=2 retries_503=1 detail=
+  workflow_extractor_total requests=5 retries_503=1
+
+Summary passed=5/8 results={'TC01': True, 'TC02': True, 'TC03': False, 'TC04': True, 'TC05': True, 'TC06': True, 'TC07': False}
+hard_stop=True retries_503_used=1
+Requests {'countTokens': 4, 'generateContent': 5}
+Exit 1 (2026-12-30T16:00:09Z)

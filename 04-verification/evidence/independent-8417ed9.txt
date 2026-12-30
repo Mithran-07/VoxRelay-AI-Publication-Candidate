@@ -1,0 +1,181 @@
+Independent certification · 2026-12-30 · offline only
+Frozen commit 8417ed96bc3eff5a35d64ccc7be182e37375dab5
+Implementation tree d525c5a958eaae7bd8888051d65860efde8b5c9b
+Evidence HEAD 6cd9ddd566f83ed3b254aa2af43fcce3d5ab48bd
+Lock SHA256 499a193570a7b3a4989602f945c700bb5dd25ef10a3f2ab41c779cd37b8b7597
+Private local database URLs supplied via environment only. No .env copied.
+VOXRELAY_MODE=offline VOXRELAY_LIVE_ENABLED=false LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false
+PYTHONPATH=03-implementation
+
+git archive 8417ed9, extracted to a temporary directory. Blob comparison verified 40 implementation files and no extras.
+uv lock --check --offline (0)
+uv sync --offline --locked (0)
+.venv/bin/python -B -m pytest -q -p no:cacheprovider 03-implementation/tests (1)
+E           assert 128 == 0
+E            +  where 128 = CompletedProcess(args=['git', 'check-ignore', '-q', '.env'], returncode=128).returncode
+
+03-implementation/tests/test_smoke.py:98: AssertionError
+----------------------------- Captured stderr call -----------------------------
+fatal: not a git repository (or any of the parent directories): .git
+=============================== warnings summary ===============================
+03-implementation/tests/test_gemini.py: 15 warnings
+  <temp>/frozen/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:5752: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+    request = self._build_request_config(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED 03-implementation/tests/test_smoke.py::test_imports_env_template_and_git_ignore_rules
+1 failed, 303 passed, 3 skipped, 15 warnings in 72.33s (0:01:12)
+The archive has no Git metadata. Repeated in a real clone without changing any tests.
+
+git clone --local --no-hardlinks . <clone> (0)
+git switch --detach 8417ed96bc3eff5a35d64ccc7be182e37375dab5 (0)
+git ls-tree -r 8417ed9 03-implementation, compared all Git blob digests against checkout (0)
+uv lock --check --offline (0)
+uv sync --offline --locked (0)
+.venv/bin/python -B -m pytest -q -p no:cacheprovider 03-implementation/tests (0)
+, '-q', '-p', 'no:cacheprovider', '03-implementation/tests']
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+..............................................sss....................... [ 70%]
+........................................................................ [ 93%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+03-implementation/tests/test_gemini.py: 15 warnings
+  <temp>/candidate/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:5752: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+    request = self._build_request_config(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+304 passed, 3 skipped, 15 warnings in 71.57s (0:01:11)
+Initial follow-on probe failed to locate the untracked Codex harness in the checkout (2). Ran it separately by absolute path against the clone. No change to the test environment or implementation.
+
+.venv/bin/python -B 04-verification/evidence/core-corrections.py (0)
+.venv/bin/python -B <review-root>/04-verification/evidence/provider-probes.py (0)
+Verified 40 files against frozen blobs. No extra implementation files.
+['04-verification/evidence/core-corrections.py']
+PASS hostile input held before extraction, other visits unchanged
+Isolated namespaces removed run
+PASS hostile input held before extraction, other visits unchanged
+Isolated namespaces removed run
+PASS rejected resolution retained open ticket contradictory_confirmation
+PASS restart, retained slot, one resolution and replay contradictory_confirmation
+Isolated namespaces removed run
+PASS rejected resolution retained open ticket urgent_safety_hazard
+PASS restart, retained slot, one resolution and replay urgent_safety_hazard
+Isolated namespaces removed run
+['<temp>/audit.py']
+Exact IVR confirmed
+JSONL 10 Counter({'en': 5, 'hi': 5})
+E01 stored JSON and expected fields verified
+E02 stored JSON and expected fields verified
+E03 stored JSON and expected fields verified
+E04 stored JSON and expected fields verified
+E05 stored JSON and expected fields verified
+E06 stored JSON and expected fields verified
+E07 stored JSON and expected fields verified
+Non-null time raw cancel_request
+Underscore alias unchanged
+Devanagari hour 2026-12-30T16:00:00+05:30
+Devanagari time with minutes None None
+Privacy gate passed, live and tracing disabled
+TC01 awaiting_key pending_confirmation 2 replay and stores verified
+Isolated namespaces removed exercise
+TC02 complete unconfirmed_no_answer 3 replay and stores verified
+Isolated namespaces removed exercise
+TC03 paused contradiction_hold 3 replay and stores verified
+Isolated namespaces removed exercise
+TC04 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC05 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC06 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC07 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC08 complete dnc_hold 3 replay and stores verified
+Isolated namespaces removed exercise
+Separate Codex review harness from workspace, same frozen runtime
+<temp>/candidate/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:5752: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Requests {'metadata': 1}
+models 429 one attempt ['/v1/models/gemini-3.5-flash-lite']
+Requests {'metadata': 1}
+models 503 one attempt ['/v1/models/gemini-3.5-flash-lite']
+Requests {'countTokens': 1, 'generateContent': 1}
+extract 429 one attempt ['countTokens', 'generateContent']
+Requests {'countTokens': 1, 'generateContent': 1}
+extract 503 one attempt ['countTokens', 'generateContent']
+Requests {'batchEmbedContents': 1}
+calibrate 429 one attempt ['batchEmbedContents']
+Requests {'batchEmbedContents': 1}
+calibrate 503 one attempt ['batchEmbedContents']
+Requests {'countTokens': 1}
+4097 tokens rejected before generation
+TC01 awaiting_key Initial mock booking awaiting customer confirmation. audit 2
+Isolated namespaces removed exercise
+TC02 complete No answer. The visit remains unconfirmed. audit 3
+Isolated namespaces removed exercise
+Preflight 1200 usage {'input_tokens': 1100, 'output_tokens': 150, 'total_tokens': 1250, 'input_token_details': {'cache_read': 0}}
+TC03 paused The customer is unavailable for the confirmed time, so the visit is on hold. audit 3
+Isolated namespaces removed exercise
+Preflight 1200 usage {'input_tokens': 1100, 'output_tokens': 150, 'total_tokens': 1250, 'input_token_details': {'cache_read': 0}}
+TC04 paused The requested time is unclear, so the original slot remains reserved. audit 3
+Isolated namespaces removed exercise
+Preflight 1200 usage {'input_tokens': 1100, 'output_tokens': 150, 'total_tokens': 1250, 'input_token_details': {'cache_read': 0}}
+TC05 paused The requested time is full, so the original slot remains reserved. audit 3
+Isolated namespaces removed exercise
+TC06 paused A safety concern requires urgent human review. audit 3
+Isolated namespaces removed exercise
+Preflight 1200 usage {'input_tokens': 1100, 'output_tokens': 150, 'total_tokens': 1250, 'input_token_details': {'cache_read': 0}}
+TC07 paused No verified answer is available, so a human review is needed. audit 3
+Isolated namespaces removed exercise
+TC08 complete Customer requested no further contact. audit 3
+Isolated namespaces removed exercise
+Requests {'countTokens': 4, 'generateContent': 4, 'batchEmbedContents': 2}
+Stock adapter accepted TC03 JSON.
+
+Review harness preparation
+Initial evidence lookup for the r4 log at the implementation revision failed. Read it from 6cd9ddd using git show. The standalone precheck without local DB settings correctly rejected missing URLs. Initial retry probe referenced an untracked fixture and was switched to the committed offline-cases.json. Corrected a missing DetailContext import when combining the probes. No test changes.
+
+.venv/bin/python -B <review-root>/04-verification/evidence/independent-8417ed9.py (0)
+Verified 40 files against frozen blobs. No extra implementation files.
+<temp>/candidate/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:5752: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Exact IVR confirmed
+JSONL 10 Counter({'en': 5, 'hi': 5})
+E01 stored JSON and expected fields verified
+E02 stored JSON and expected fields verified
+E03 stored JSON and expected fields verified
+E04 stored JSON and expected fields verified
+E05 stored JSON and expected fields verified
+E06 stored JSON and expected fields verified
+E07 stored JSON and expected fields verified
+Non-null time raw cancel_request
+Underscore alias unchanged
+Devanagari hour 2026-12-30T16:00:00+05:30
+Devanagari time with minutes None None
+Privacy gate passed, live and tracing disabled
+Recorded retrieval 12/12, six exact citations, six abstentions
+Logged E01-E07, E08 double 503, prior workflow 8/8
+Prompt plus schema max bytes 5502
+Nested privacy markers removed
+TC01 awaiting_key pending_confirmation 2 replay and stores verified
+Isolated namespaces removed exercise
+TC02 complete unconfirmed_no_answer 3 replay and stores verified
+Isolated namespaces removed exercise
+TC03 paused contradiction_hold 3 replay and stores verified
+Isolated namespaces removed exercise
+TC04 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC05 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC06 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC07 paused escalated_human 3 replay and stores verified
+Isolated namespaces removed exercise
+TC08 complete dnc_hold 3 replay and stores verified
+Isolated namespaces removed exercise
+TC04 503 then 200 ambiguous_time 2 requests, 1 delay, 1 version increment, 1 ticket, 1 audit document after replay
+Isolated namespaces removed exercise
+TC04 503 twice llm_failure 2 requests, 1 delay, 1 version increment, 1 ticket, 1 audit document after replay
+Isolated namespaces removed exercise

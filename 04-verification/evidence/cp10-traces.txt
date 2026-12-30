@@ -1,0 +1,181 @@
+VoxRelay AI — E102 Final LangSmith Trace Capture Evidence (Sanitized)
+Captured: 2026-12-30T16:38Z–16:40Z UTC
+Status: E102 PASS_WITH_LIMITATIONS · CP10 PASS_WITH_LIMITATIONS
+Authorization: Owner-authorized upload of exactly 2 private synthetic traces (0 Gemini calls, $0.00 spend).
+
+======================================================================
+1. FROZEN BASELINE VERIFICATION
+======================================================================
+Documentation HEAD before capture: bbfb5a09d110f4108b9e0280778b807d7bc9fe0a
+Frozen implementation commit:      8417ed96bc3eff5a35d64ccc7be182e37375dab5
+03-implementation tree (matches):  d525c5a958eaae7bd8888051d65860efde8b5c9b
+pyproject.toml blob (matches):     d516bb0a8c817c067bc397a305436eaba58899c4
+uv.lock blob (matches):            6c79c10f7d3b2dee373fed7e4563ed657cc04b92
+git diff 8417ed9 -- 03-implementation pyproject.toml uv.lock: empty (exit 0)
+Joint CP8: PASS_WITH_LIMITATIONS (ADR-014) · E101: PASS
+
+======================================================================
+2. E102-A PREFLIGHT VERIFICATION
+======================================================================
+Containers:
+  voxrelay_ai_postgres  postgres:16-alpine  127.0.0.1:5439->5432/tcp  healthy
+  voxrelay_ai_mongodb   mongo:8             127.0.0.1:27019->27017/tcp healthy
+
+Local env & secrets (values withheld):
+  .env exists: True, mode: 0o600 (unmodified)
+  LANGSMITH_API_KEY: SET (len=51, value never printed)
+  LANGSMITH_PROJECT: 'voxrelay-ai'
+  LANGSMITH_TRACING (in .env): 'false'
+  VOXRELAY_LIVE_ENABLED (os.environ): UNSET
+  settings.live_enabled: False
+  settings.langsmith_tracing: False
+
+Offline privacy & readiness gate:
+  Command: LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false PYTHONPATH=03-implementation uv run --locked --offline --no-sync python -B 04-verification/evidence/provider-checks.py readiness
+  Exit: 0
+  Raw keypad preserved: True
+  Built-in trace self-check: True
+  Google key present: True
+  LangSmith key present: True
+  LangSmith project present: True
+  Provider enabled: False  Tracing enabled: False
+  Privacy checks: {'nested': True, 'list': True, 'split_header': True, 'exception': True}
+  REL-08 direct guard: untrusted_instruction
+
+LangSmith AWS SDK & account verification (shell-exported endpoint):
+  langsmith version: 0.18.3
+  Exported LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com
+  Exported LANGSMITH_WORKSPACE_ID=886a2dff-935c-4daa-a498-6348dc8d4420
+  SDK resolved api_url: https://aws.api.smith.langchain.com
+  SDK resolved _host_url: https://aws.smith.langchain.com (_web_url: None)
+  Server /info version: 0.19.15
+  /info instance_flags.data_plane_cloud: aws
+  /info instance_flags.workload_identity_issuer: https://aws.api.smith.langchain.com
+  /info instance_flags.trace_tier_duration_days: {"longlived": 400, "shortlived": 14}
+  Org: Personal (id=01a2c6b1-503f-7692-a324-50523e7ade51, is_personal=true)
+  Plan / tier: free_10_2026 (Developer Free), payment_method=None (null), upcoming_plan=null
+  Workspace: Workspace 1 (id=886a2dff-935c-4daa-a498-6348dc8d4420, is_personal=true, max_workspaces=1, role=Admin)
+  LANGSMITH_WORKSPACE_ID requirement: Optional for this single-workspace key (GET /sessions returned HTTP 200 both with and without explicit workspace_id); explicitly exported anyway to guarantee workspace binding.
+  Pre-capture projects in Workspace 1: 0 (voxrelay-ai did not yet exist; created privately on first trace)
+  Pre-capture monthly usage API check: /orgs/current/usage -> 404, /billing/usage -> 404, /tenants -> 403 (/settings -> 200, /orgs/current/info -> 200; monthly quota not exposed by API, 0/5,000 baseline is owner-verified in dashboard).
+
+Existing DB namespaces before capture (untouched throughout):
+  PG schemas: ['information_schema', 'pg_catalog', 'pg_toast', 'public', 'v24_brk_c86bd35f', 'voxrelay']
+  Mongo DBs:  ['admin', 'ar_d14_dcfda36c', 'config', 'local', 'voxrelay']
+
+======================================================================
+3. E102-B — SUCCESSFUL TRACE (trace-success)
+======================================================================
+Namespace: test_vr_trace_ok (PG schema + Mongo DB; freshly initialized via voxrelay.setup init)
+Init result: {"migration_applied": true, "mongo_indexes_ensured": true, "saver_initialized": true, "schema": "test_vr_trace_ok", "seeded_customers": 14, "seeded_technicians": 3, "seeded_visits": 10, "seeded_waitlist": 4, "service_date": "2026-12-31"}
+Mode: VOXRELAY_MODE=offline (deterministic adapters; 0 Gemini requests)
+Invocation window: 2026-12-30T16:38:51Z (single execution; zero reruns)
+Script exit note: provider-checks.py exited 1 on immediate client.read_run(run.id) right after client.flush(timeout=10) due to LangSmith ingestion eventual consistency (HTTP 404 "Run not found"; no retry loop in frozen script). Subsequent read-only query confirmed the single uploaded run.
+
+Verified remote run (read-only read_run + read_run_shared_link + get_run_url):
+  run_id:        01a2c7d1-9a83-7352-8591-a303ac4b680c
+  trace_id:      01a2c7d1-9a83-7352-8591-a303ac4b680c
+  parent_run_id: None (root span only; ls_run_depth=0)
+  project:       voxrelay-ai (session_id=7aab7bc4-c219-4f73-b8bd-0306416abaf3)
+  workspace_id:  886a2dff-935c-4daa-a498-6348dc8d4420 (via project.tenant_id, app_path, and extra.metadata.LANGSMITH_WORKSPACE_ID; run.tenant_id is None / omitted in raw GET /runs/<id>)
+  name:          trace-success
+  run_type:      chain
+  status:        success
+  start_time:    2026-12-30T16:38:52.291838+00:00
+  end_time:      2026-12-30T16:38:52.474783+00:00
+  latency_ms:    182.94
+  inputs:        {"case": "trace-success", "scenario": "offline simulation"}
+  outputs:       {"booking": "confirmed_dispatchable", "status": "complete"}
+  error:         None
+  tags:          []
+  extra.metadata: {"LANGSMITH_ENDPOINT": "https://aws.api.smith.langchain.com", "LANGSMITH_TRACING": "false", "LANGSMITH_WORKSPACE_ID": "886a2dff-935c-4daa-a498-6348dc8d4420", "ls_method": "trace", "ls_run_depth": 0, "revision_id": "bbfb5a0"}
+  shared_link:   None (private)
+  unauth_api:    HTTP 401 (private; auth required)
+  private_url:   https://aws.smith.langchain.com/o/886a2dff-935c-4daa-a498-6348dc8d4420/projects/p/7aab7bc4-c219-4f73-b8bd-0306416abaf3/r/01a2c7d1-9a83-7352-8591-a303ac4b680c?poll=true
+
+Verified real local DB state before cleanup (test_vr_trace_ok):
+  PG visits[V1=33333333-0000-4000-8000-000000000001]: ('confirmed_dispatchable', version=2)
+  PG counts: call_responses=1, final_schedule=1, mutation_idempotency_records=3, checkpoints=15
+  Mongo counts: {'call_audit_records': 1}
+
+======================================================================
+4. E102-C — GENUINE FAILED TRACE (trace-failure)
+======================================================================
+Namespace: test_vr_trace_err (PG schema + Mongo DB; freshly initialized via voxrelay.setup init)
+Init result: {"migration_applied": true, "mongo_indexes_ensured": true, "saver_initialized": true, "schema": "test_vr_trace_err", "seeded_customers": 14, "seeded_technicians": 3, "seeded_visits": 10, "seeded_waitlist": 4, "service_date": "2026-12-31"}
+Mode: VOXRELAY_MODE=offline (deterministic adapters; 0 Gemini requests)
+Invocation window: 2026-12-30T16:39:09Z (single execution; zero reruns)
+Script exit note: Same LangSmith ingestion eventual-consistency HTTP 404 on immediate client.read_run(run.id) right after client.flush(timeout=10). Subsequent read-only query confirmed the single uploaded run.
+
+Verified remote run (read-only read_run + read_run_shared_link + get_run_url):
+  run_id:        01a2c7d1-df95-733f-a6ad-6ad0c74863f9
+  trace_id:      01a2c7d1-df95-733f-a6ad-6ad0c74863f9
+  parent_run_id: None (root span only; ls_run_depth=0)
+  project:       voxrelay-ai (session_id=7aab7bc4-c219-4f73-b8bd-0306416abaf3)
+  workspace_id:  886a2dff-935c-4daa-a498-6348dc8d4420 (via project.tenant_id, app_path, and extra.metadata.LANGSMITH_WORKSPACE_ID; run.tenant_id is None / omitted in raw GET /runs/<id>)
+  name:          trace-failure
+  run_type:      chain
+  status:        error
+  start_time:    2026-12-30T16:39:09.973398+00:00
+  end_time:      2026-12-30T16:39:10.009428+00:00
+  latency_ms:    36.03
+  inputs:        {"case": "trace-failure", "scenario": "offline simulation"}
+  outputs:       null
+  error (genuine observed exception):
+    IdempotencyConflictError()
+
+    Traceback (most recent call last):
+      File ".../04-verification/evidence/provider-checks.py", line 153, in trace_case
+        await worker.submit(
+      File ".../03-implementation/voxrelay/graph.py", line 660, in submit
+        prior = self._prior(st, stage, fp)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File ".../03-implementation/voxrelay/graph.py", line 633, in _prior
+        raise c.IdempotencyConflictError()
+    voxrelay.contracts.IdempotencyConflictError
+  (Note: stored remote traceback contains the absolute local project directory path; abbreviated here only. No credentials or customer PII appear.)
+  tags:          []
+  extra.metadata: {"LANGSMITH_ENDPOINT": "https://aws.api.smith.langchain.com", "LANGSMITH_TRACING": "false", "LANGSMITH_WORKSPACE_ID": "886a2dff-935c-4daa-a498-6348dc8d4420", "ls_method": "trace", "ls_run_depth": 0, "revision_id": "bbfb5a0"}
+  shared_link:   None (private)
+  unauth_api:    HTTP 401 (private; auth required)
+  private_url:   https://aws.smith.langchain.com/o/886a2dff-935c-4daa-a498-6348dc8d4420/projects/p/7aab7bc4-c219-4f73-b8bd-0306416abaf3/r/01a2c7d1-df95-733f-a6ad-6ad0c74863f9?poll=true
+
+Verified real local DB state before cleanup (test_vr_trace_err):
+  PG visits[V1=33333333-0000-4000-8000-000000000001]: ('pending_confirmation', version=1)
+  PG counts: call_responses=1, final_schedule=1, mutation_idempotency_records=2, checkpoints=9
+  Mongo counts: {'call_audit_records': 1}
+  (Original Key 1 response preserved; changed keypad payload "2" under same idempotency key rejected with genuine IdempotencyConflictError.)
+
+======================================================================
+5. E102-D — PROJECT, PRIVACY, AND SPAN-SHAPE VERIFICATION
+======================================================================
+Project voxrelay-ai (id=7aab7bc4-c219-4f73-b8bd-0306416abaf3):
+  tenant_id:    886a2dff-935c-4daa-a498-6348dc8d4420 (Workspace 1)
+  trace_tier:   shortlived (via raw GET /sessions/<id>; SDK Project.trace_tier is None; 14-day retention on Developer Free tier)
+  share_token:  None (SDK Project.share_token is None; omitted in raw GET /sessions/<id>; raw GET /runs/<id> returns share_token=None on both runs)
+  Total runs (root + child): 2 (is_root=True also 2; parent_run_ids=[], child_run_ids=None on both; exact match: trace-success + trace-failure)
+
+Privacy scan across both remote run payloads (inputs, outputs, error, extra, tags, events):
+  exact_secret_leak (langsmith_api_key, google_api_key, database_url, mongodb_uri): False (both runs)
+  suspicious_patterns (AIza, lsv2_, mongodb://, postgresql://, postgres://, Bearer , api_key, password, 900000000, @): [] (both runs)
+  local_path_check (/Users/, local OS username): trace-success clean; trace-failure hits only the local project directory path in its traceback (no secrets, tokens, or customer PII)
+  shared_link: None (both runs)
+  Unauthenticated GET https://aws.api.smith.langchain.com/runs/<id>: HTTP 401 (both runs)
+
+Disclosed limitations:
+  1. Root-span granularity only: provider-checks.py:trace_case runs inner worker.submit(...) under tracing_context(enabled=False), producing sanitized root spans (ls_run_depth=0, parent_run_id=None) rather than nested agent-level child spans.
+  2. Ingestion eventual consistency: provider-checks.py exited 1 on immediate client.read_run() after flush(timeout=10) with HTTP 404 on both runs; read-only follow-up verified both runs without rerunning.
+  3. Metadata value note: extra.metadata shows LANGSMITH_TRACING="false" because create_application() disables internal tracing in-process via settings copy/config while the outer root trace(...) runs under explicit tracing_context(enabled=True, client=client, ...). extra.metadata.revision_id="bbfb5a0" records the documentation HEAD at capture time; implementation stayed frozen at 8417ed9 (tree d525c5a958eaae7bd8888051d65860efde8b5c9b).
+  4. Private retention & access: trace_tier=shortlived (14 days); unauthenticated URLs return HTTP 401. Reviewers without Workspace 1 access rely on this sanitized evidence and demo.mp4 (F111).
+  5. Local filesystem path (incl. local OS username) in remote private trace-failure traceback (no secrets or customer PII).
+  6. Trace allowance usage: 2 new traces uploaded (2/5,000 against owner-verified dashboard baseline; /orgs/current/usage and /billing/usage API endpoints returned 404). Zero Gemini requests, zero paid usage, $0.00 additional expenditure.
+
+======================================================================
+6. E102-E — CLEANUP VERIFICATION
+======================================================================
+Dropped PG schemas: test_vr_trace_ok, test_vr_trace_err (CASCADE)
+Dropped Mongo DBs:  test_vr_trace_ok, test_vr_trace_err
+PG schemas remaining: ['information_schema', 'pg_catalog', 'pg_toast', 'public', 'v24_brk_c86bd35f', 'voxrelay']
+Mongo DBs remaining:  ['admin', 'ar_d14_dcfda36c', 'config', 'local', 'voxrelay']
+(Unrelated Mongo DB ar_d14_dcfda36c and schema v24_brk_c86bd35f untouched.)
+Final env check: LANGSMITH_TRACING=false, LANGCHAIN_TRACING_V2=false, VOXRELAY_LIVE_ENABLED=UNSET, LANGSMITH_ENDPOINT=UNSET, LANGSMITH_WORKSPACE_ID=UNSET.

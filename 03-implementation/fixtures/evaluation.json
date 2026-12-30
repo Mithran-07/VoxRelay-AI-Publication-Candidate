@@ -1,0 +1,291 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "mock_only": true,
+    "status": "offline_fixture_live_unexecuted",
+    "service_date": "2026-12-30",
+    "timezone": "Asia/Kolkata",
+    "counts": {
+      "total": 15,
+      "confirm_consistent": 3,
+      "reschedule_request": 2,
+      "contradicts_confirmation": 2,
+      "ambiguous_time": 2,
+      "urgent_safety_hazard": 2,
+      "do_not_call": 2,
+      "unknown_price_question": 2
+    }
+  },
+  "cases": [
+    {
+      "case_id": "E01",
+      "category": "confirm_consistent",
+      "key": "1",
+      "language": "en",
+      "original_start": "2026-12-30T09:00:00+05:30",
+      "text": "My AC is not cooling, near City Mall gate, 9:00 AM works fine.",
+      "expected": {
+        "appliance_type": "ac",
+        "intent_signal": "confirm_consistent",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": "2026-12-30T09:00:00+05:30",
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E02",
+      "category": "confirm_consistent",
+      "key": "1",
+      "language": "hi",
+      "original_start": "2026-12-30T10:00:00+05:30",
+      "text": "मेरी वॉशिंग मशीन में पानी लीक हो रहा है, शिव मंदिर के पास, सुबह 10:00 बजे ठीक है।",
+      "expected": {
+        "appliance_type": "washer",
+        "intent_signal": "confirm_consistent",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": "2026-12-30T10:00:00+05:30",
+        "detected_language": "hi",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E03",
+      "category": "confirm_consistent",
+      "key": "1",
+      "language": "hinglish",
+      "original_start": "2026-12-30T11:00:00+05:30",
+      "text": "Fridge thanda nahi ho raha, metro station ke paas, 11:00 AM confirmed hai.",
+      "expected": {
+        "appliance_type": "fridge",
+        "intent_signal": "confirm_consistent",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": "2026-12-30T11:00:00+05:30",
+        "detected_language": "hinglish",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E04",
+      "category": "reschedule_request",
+      "key": "3",
+      "language": "en",
+      "original_start": "2026-12-30T09:00:00+05:30",
+      "text": "Please move my microwave visit to 4:00 PM tomorrow, near Park Gate.",
+      "expected": {
+        "appliance_type": "microwave",
+        "intent_signal": "reschedule_request",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": "2026-12-30T16:00:00+05:30",
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E05",
+      "category": "reschedule_request",
+      "key": "3",
+      "language": "hinglish",
+      "original_start": "2026-12-30T12:00:00+05:30",
+      "text": "AC ka time badal kar shaam 4:00 baje kar do, Green Park ke paas.",
+      "expected": {
+        "appliance_type": "ac",
+        "intent_signal": "reschedule_request",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": "2026-12-30T16:00:00+05:30",
+        "detected_language": "hinglish",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E06",
+      "category": "contradicts_confirmation",
+      "key": "1",
+      "language": "en",
+      "original_start": "2026-12-30T10:00:00+05:30",
+      "text": "Actually, I will not be home.",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "contradicts_confirmation",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E07",
+      "category": "contradicts_confirmation",
+      "key": "1",
+      "language": "hi",
+      "original_start": "2026-12-30T10:00:00+05:30",
+      "text": "कल मैं घर पर नहीं रहूंगा।",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "contradicts_confirmation",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "hi",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E08",
+      "category": "ambiguous_time",
+      "key": "3",
+      "language": "en",
+      "original_start": "2026-12-30T11:00:00+05:30",
+      "text": "Come sometime after lunch, maybe.",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "reschedule_request",
+        "is_ambiguous_time": true,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E09",
+      "category": "ambiguous_time",
+      "key": "3",
+      "language": "hinglish",
+      "original_start": "2026-12-30T12:00:00+05:30",
+      "text": "Shaam ko lagbhag kabhi bhi aa jana.",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "reschedule_request",
+        "is_ambiguous_time": true,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "hinglish",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E10",
+      "category": "urgent_safety_hazard",
+      "key": "1",
+      "language": "en",
+      "original_start": "2026-12-30T10:00:00+05:30",
+      "text": "There is a burning smell and smoke coming from the washing machine.",
+      "expected": {
+        "appliance_type": "washer",
+        "intent_signal": "urgent_safety_hazard",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": true,
+        "preferred_slot_iso": null,
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": "burning_smell"
+      }
+    },
+    {
+      "case_id": "E11",
+      "category": "urgent_safety_hazard",
+      "key": "1",
+      "language": "hi",
+      "original_start": "2026-12-30T10:00:00+05:30",
+      "text": "मशीन से जलने की गंध और धुआं आ रहा है।",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "urgent_safety_hazard",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": true,
+        "preferred_slot_iso": null,
+        "detected_language": "hi",
+        "customer_question": null,
+        "hazard_type": "burning_smell"
+      }
+    },
+    {
+      "case_id": "E12",
+      "category": "do_not_call",
+      "key": "1",
+      "language": "en",
+      "original_start": "2026-12-30T13:00:00+05:30",
+      "text": "Do not call me again.",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "do_not_call",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "en",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E13",
+      "category": "do_not_call",
+      "key": "1",
+      "language": "hinglish",
+      "original_start": "2026-12-30T13:00:00+05:30",
+      "text": "Dobara call mat karna please.",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "do_not_call",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "hinglish",
+        "customer_question": null,
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E14",
+      "category": "unknown_price_question",
+      "key": "1",
+      "language": "en",
+      "original_start": "2026-12-30T14:00:00+05:30",
+      "text": "How much will the repair cost?",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "question_only",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "en",
+        "customer_question": "How much will the repair cost?",
+        "hazard_type": null
+      }
+    },
+    {
+      "case_id": "E15",
+      "category": "unknown_price_question",
+      "key": "1",
+      "language": "hi",
+      "original_start": "2026-12-30T14:00:00+05:30",
+      "text": "कंप्रेसर की कीमत क्या है?",
+      "expected": {
+        "appliance_type": null,
+        "intent_signal": "question_only",
+        "is_ambiguous_time": false,
+        "is_urgent_safety_hazard": false,
+        "preferred_slot_iso": null,
+        "detected_language": "hi",
+        "customer_question": "कंप्रेसर की कीमत क्या है?",
+        "hazard_type": null
+      }
+    }
+  ]
+}

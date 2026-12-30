@@ -1,0 +1,56 @@
+A43 Live Extraction (15 cases, allow-503-retry) · Candidate 8417ed96bc3eff5a35d64ccc7be182e37375dab5
+Tree: d525c5a958eaae7bd8888051d65860efde8b5c9b
+Start: 2026-12-30T12:33:33Z
+
+=== E01 ===
+  countTokens http=200 total_tokens=1399
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 959, 'output_tokens': 166, 'total_tokens': 1125, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": "ac", "appliance_problem": "not cooling", "address_landmark": "City Mall gate", "preferred_slot_raw": "9:00 AM", "preferred_slot_iso": "2026-12-30T09:00:00+05:30", "intent_signal": "confirm_consistent", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "en"}
+  expected_mismatches=[]
+
+=== E02 ===
+  countTokens http=200 total_tokens=1407
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 967, 'output_tokens': 176, 'total_tokens': 1143, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": "washer", "appliance_problem": "मेरी वॉशिंग मशीन में पानी लीक हो रहा है", "address_landmark": "शिव मंदिर", "preferred_slot_raw": "सुबह 10:00 बजे", "preferred_slot_iso": "2026-12-30T10:00:00+05:30", "intent_signal": "confirm_consistent", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "hi"}
+  expected_mismatches=[]
+
+=== E03 ===
+  countTokens http=200 total_tokens=1403
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 963, 'output_tokens': 175, 'total_tokens': 1138, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": "fridge", "appliance_problem": "Fridge thanda nahi ho raha", "address_landmark": "metro station ke paas", "preferred_slot_raw": "11:00 AM", "preferred_slot_iso": "2026-12-30T11:00:00+05:30", "intent_signal": "confirm_consistent", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "hinglish"}
+  expected_mismatches=[]
+
+=== E04 ===
+  countTokens http=200 total_tokens=1397
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 957, 'output_tokens': 165, 'total_tokens': 1122, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": "microwave", "appliance_problem": null, "address_landmark": "Park Gate", "preferred_slot_raw": "4:00 PM tomorrow", "preferred_slot_iso": "2026-12-30T16:00:00+05:30", "intent_signal": "reschedule_request", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "en"}
+  expected_mismatches=[]
+
+=== E05 ===
+  countTokens http=200 total_tokens=1404
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 964, 'output_tokens': 172, 'total_tokens': 1136, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": "ac", "appliance_problem": null, "address_landmark": "Green Park ke paas", "preferred_slot_raw": "shaam 4:00 baje", "preferred_slot_iso": "2026-12-30T16:00:00+05:30", "intent_signal": "reschedule_request", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "hinglish"}
+  expected_mismatches=[]
+
+=== E06 ===
+  countTokens http=200 total_tokens=1387
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 947, 'output_tokens': 131, 'total_tokens': 1078, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": null, "appliance_problem": null, "address_landmark": null, "preferred_slot_raw": null, "preferred_slot_iso": null, "intent_signal": "contradicts_confirmation", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "en"}
+  expected_mismatches=[]
+
+=== E07 ===
+  countTokens http=200 total_tokens=1388
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 948, 'output_tokens': 131, 'total_tokens': 1079, 'input_token_details': {'cache_read': 0}}
+  requests=1 retries_503=0 validated_json={"appliance_type": null, "appliance_problem": null, "address_landmark": null, "preferred_slot_raw": null, "preferred_slot_iso": null, "intent_signal": "contradicts_confirmation", "is_ambiguous_time": false, "is_urgent_safety_hazard": false, "opt_out_detected": false, "hazard_type": null, "customer_question": null, "detected_language": "hi"}
+  expected_mismatches=[]
+
+=== E08 ===
+  countTokens http=200 total_tokens=1386
+  generateContent ERROR http=503 retry_after=None confirmed_503=True error_type=GoogleAPIError error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  generateContent ERROR http=503 retry_after=None confirmed_503=True error_type=GoogleAPIError error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  extract_failed type=ModelOutputError requests=2 retries_503=1 error=Gemini extraction failed: GoogleAPIError (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand )
+
+Summary passed=7/15 results={'E01': True, 'E02': True, 'E03': True, 'E04': True, 'E05': True, 'E06': True, 'E07': True, 'E08': False}
+hard_stop=True retries_503_used=1
+Requests {'countTokens': 8, 'generateContent': 9}
+Exit 1 (2026-12-30T12:34:17Z)

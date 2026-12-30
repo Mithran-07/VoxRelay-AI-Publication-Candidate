@@ -1,0 +1,50 @@
+Live 8-Case Application Workflow (allow-503-retry) · Candidate 17a4398b7f21ac4f68dbf8edd0e1d2dd11362e67
+Tree: 8810b1fb475b47d93551ccc1c745c84082292f48
+Start: 2026-12-30T12:15:59Z
+
+=== TC01 ===
+  PASS status=awaiting_key reason='Initial mock booking awaiting customer confirmation.' audit=2 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC02 ===
+  PASS status=complete reason='No answer. The visit remains unconfirmed.' audit=3 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC03 ===
+  countTokens http=200 total_tokens=1187
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 747, 'output_tokens': 130, 'total_tokens': 877, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='The customer is unavailable for the confirmed time, so the visit is on hold.' audit=3 gen_calls=1 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC04 ===
+  countTokens http=200 total_tokens=1186
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 746, 'output_tokens': 135, 'total_tokens': 881, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='The requested time is unclear, so the original slot remains reserved.' audit=3 gen_calls=1 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC05 ===
+  countTokens http=200 total_tokens=1202
+  generateContent ERROR http=503 retry_after=None confirmed_503=True error_type=GoogleAPIError error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 762, 'output_tokens': 168, 'total_tokens': 930, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='The requested time is full, so the original slot remains reserved.' audit=3 gen_calls=2 retries_503=1
+Isolated namespaces removed exercise
+
+=== TC06 ===
+  PASS status=paused reason='A safety concern requires urgent human review.' audit=3 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC07 ===
+  countTokens http=200 total_tokens=1186
+  generateContent http=200 finish_reason='STOP' usage={'input_tokens': 746, 'output_tokens': 136, 'total_tokens': 882, 'input_token_details': {'cache_read': 0}}
+  PASS status=paused reason='No verified answer is available, so a human review is needed.' audit=3 gen_calls=1 retries_503=0
+Isolated namespaces removed exercise
+
+=== TC08 ===
+  PASS status=complete reason='Customer requested no further contact.' audit=3 gen_calls=0 retries_503=0
+Isolated namespaces removed exercise
+  workflow_extractor_total requests=5 retries_503=1
+
+Summary passed=8/8 results={'TC01': True, 'TC02': True, 'TC03': True, 'TC04': True, 'TC05': True, 'TC06': True, 'TC07': True, 'TC08': True}
+hard_stop=False retries_503_used=1
+Requests {'countTokens': 4, 'generateContent': 5, 'batchEmbedContents': 2}
+Exit 0 (2026-12-30T12:16:24Z)

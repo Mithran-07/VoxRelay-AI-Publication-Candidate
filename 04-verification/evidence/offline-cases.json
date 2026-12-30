@@ -1,0 +1,1270 @@
+{
+  "commit": "5630c355f6546cd11fba5b3adbfd6193b485f8ce",
+  "implementation_tree": "df8ff9e37a76f2726f619e31143b19aeaeea1460",
+  "recorded_utc": "2026-12-30T11:00:34.907895+00:00",
+  "simulation_clock": "2026-12-29T10:00:00+05:30",
+  "mode": "offline",
+  "cases": [
+    {
+      "case": "TC01",
+      "status": "awaiting_key",
+      "http": 200,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "That key is invalid. Please choose 1, 2 or 3."
+      ],
+      "correlation_id": "17c364ae-0be1-4e51-b4af-0b18ac7ece4a",
+      "ticket_id": null,
+      "postgres": {
+        "visit": "V1",
+        "technician": "T1",
+        "start": "2026-12-30 09:00",
+        "end": "10:00",
+        "booking_status": "pending_confirmation",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 1,
+        "reason": "Initial mock booking awaiting customer confirmation."
+      },
+      "responses": [
+        {
+          "outcome": "invalid_keypad",
+          "raw_keypad": "7",
+          "correlation_id": "17c364ae-0be1-4e51-b4af-0b18ac7ece4a",
+          "reply_message": "That key is invalid. Please choose 1, 2 or 3."
+        }
+      ],
+      "tickets": [],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "AwaitKey"
+      ],
+      "mongo": {
+        "_id": "corr-17c364ae-0be1-4e51-b4af-0b18ac7ece4a",
+        "audit_revision": 2,
+        "correlation_id": "17c364ae-0be1-4e51-b4af-0b18ac7ece4a",
+        "call_id": "a0cf327e-e0ec-44b7-a661-ad1fa302e0ea",
+        "visit_id": "33333333-0000-4000-8000-000000000001",
+        "customer_id": "22222222-0000-4000-8000-000000000001",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "85c602f3-7b11-4920-83dd-2427b4f788ed",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "7"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "That key is invalid. Please choose 1, 2 or 3.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": null,
+        "llm_invoked": false,
+        "extraction_source": "deterministic",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {},
+        "decision_history": [],
+        "created_at": "2026-12-30 11:00:35.432000",
+        "updated_at": "2026-12-30 11:00:35.524000",
+        "agent_decision_log": {
+          "action": "REQUEST_CLARIFICATION",
+          "one_line_reason": "That key is invalid. Please choose 1, 2 or 3.",
+          "sent_to_human": false
+        },
+        "human_escalation_context": null
+      },
+      "human_cases": [],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC02",
+      "status": "complete",
+      "http": 200,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "No answer. The visit remains unconfirmed."
+      ],
+      "correlation_id": "0b4d23a2-da82-4aae-8dc6-92c4a673d040",
+      "ticket_id": null,
+      "postgres": {
+        "visit": "V2",
+        "technician": "T1",
+        "start": "2026-12-30 10:00",
+        "end": "11:00",
+        "booking_status": "unconfirmed_no_answer",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "No answer. The visit remains unconfirmed."
+      },
+      "responses": [
+        {
+          "outcome": "no_answer",
+          "raw_keypad": null,
+          "correlation_id": "0b4d23a2-da82-4aae-8dc6-92c4a673d040",
+          "reply_message": "No answer. The visit remains unconfirmed."
+        }
+      ],
+      "tickets": [],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [],
+      "mongo": {
+        "_id": "corr-0b4d23a2-da82-4aae-8dc6-92c4a673d040",
+        "audit_revision": 3,
+        "correlation_id": "0b4d23a2-da82-4aae-8dc6-92c4a673d040",
+        "call_id": "bec1857e-b92f-4665-8d36-bd40fa0f50fe",
+        "visit_id": "33333333-0000-4000-8000-000000000002",
+        "customer_id": "22222222-0000-4000-8000-000000000002",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "1413e7cf-df80-4021-aa8b-825f7486ebe2",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": null
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "No answer. The visit remains unconfirmed.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": null,
+        "llm_invoked": false,
+        "extraction_source": "deterministic",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {},
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "RETAIN_UNCONFIRMED",
+            "reason": "No answer. The visit remains unconfirmed.",
+            "instant": "2026-12-30 11:00:35.948000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:35.789000",
+        "updated_at": "2026-12-30 11:00:35.948000",
+        "agent_decision_log": {
+          "action": "RETAIN_UNCONFIRMED",
+          "one_line_reason": "No answer. The visit remains unconfirmed.",
+          "sent_to_human": false
+        },
+        "human_escalation_context": null
+      },
+      "human_cases": [],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC03",
+      "status": "paused",
+      "http": 202,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time.",
+        "The customer is unavailable for the confirmed time, so the visit is on hold. Sent for review."
+      ],
+      "correlation_id": "381bb5d7-a011-4526-8d68-e932744763d8",
+      "ticket_id": "3e78aea4-8431-401c-91e6-092dd08b8565",
+      "postgres": {
+        "visit": "V3",
+        "technician": "T1",
+        "start": "2026-12-30 11:00",
+        "end": "12:00",
+        "booking_status": "contradiction_hold",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "The customer is unavailable for the confirmed time, so the visit is on hold."
+      },
+      "responses": [
+        {
+          "outcome": "confirmed_key_1",
+          "raw_keypad": "1",
+          "correlation_id": "381bb5d7-a011-4526-8d68-e932744763d8",
+          "reply_message": "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time."
+        }
+      ],
+      "tickets": [
+        {
+          "escalation_id": "3e78aea4-8431-401c-91e6-092dd08b8565",
+          "reason_code": "contradictory_confirmation",
+          "priority": "high",
+          "status": "open",
+          "correlation_id": "381bb5d7-a011-4526-8d68-e932744763d8"
+        }
+      ],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "HumanHandoffWait"
+      ],
+      "mongo": {
+        "_id": "corr-381bb5d7-a011-4526-8d68-e932744763d8",
+        "audit_revision": 3,
+        "correlation_id": "381bb5d7-a011-4526-8d68-e932744763d8",
+        "call_id": "e47c9dab-b170-4a6d-b4bb-f1def80b3d88",
+        "visit_id": "33333333-0000-4000-8000-000000000003",
+        "customer_id": "22222222-0000-4000-8000-000000000003",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "b1e5f501-c0f5-4b9b-8987-52396fb33cb5",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "1"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time.",
+            "keypad": null
+          },
+          {
+            "turn_id": "d60e74ee-71c0-4a57-b73c-2c85023cb5d4",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Actually, I will not be home",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "The customer is unavailable for the confirmed time, so the visit is on hold. Sent for review.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": {
+          "appliance_type": null,
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot_raw": null,
+          "preferred_slot_iso": null,
+          "intent_signal": "contradicts_confirmation",
+          "is_ambiguous_time": false,
+          "is_urgent_safety_hazard": false,
+          "opt_out_detected": false,
+          "hazard_type": null,
+          "customer_question": null,
+          "detected_language": "en"
+        },
+        "llm_invoked": false,
+        "extraction_source": "deterministic_offline",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {
+          "hazard": false,
+          "opt_out": false,
+          "source": "local_and_extracted"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "ESCALATE_HUMAN",
+            "reason": "The customer is unavailable for the confirmed time, so the visit is on hold.",
+            "instant": "2026-12-30 11:00:36.573000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:36.333000",
+        "updated_at": "2026-12-30 11:00:36.573000",
+        "agent_decision_log": {
+          "action": "ESCALATE_HUMAN",
+          "one_line_reason": "The customer is unavailable for the confirmed time, so the visit is on hold.",
+          "sent_to_human": true
+        },
+        "human_escalation_context": {
+          "escalation_id": "3e78aea4-8431-401c-91e6-092dd08b8565",
+          "thread_id": "visit:33333333-0000-4000-8000-000000000003:call:e47c9dab-b170-4a6d-b4bb-f1def80b3d88",
+          "reason_code": "contradictory_confirmation",
+          "priority": "high",
+          "status": "open",
+          "resolution_action": null,
+          "resolved_at": null
+        }
+      },
+      "human_cases": [
+        {
+          "correlation_id": "381bb5d7-a011-4526-8d68-e932744763d8",
+          "visit_id": "33333333-0000-4000-8000-000000000003",
+          "escalation_id": "3e78aea4-8431-401c-91e6-092dd08b8565",
+          "priority": "high",
+          "status": "open",
+          "reason": "The customer is unavailable for the confirmed time, so the visit is on hold.",
+          "created_at": "2026-12-30T11:00:36.333000Z"
+        }
+      ],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC04",
+      "status": "paused",
+      "http": 202,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "समय बदलने के लिए कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+        "The time is unclear. Sent for review. Available options in IST include 08:00, 12:00."
+      ],
+      "correlation_id": "8fa836d0-640a-4100-998b-9cde5f5f97b7",
+      "ticket_id": "464cf3e2-a594-48d7-945b-aeccc34245a8",
+      "postgres": {
+        "visit": "V4",
+        "technician": "T1",
+        "start": "2026-12-30 12:00",
+        "end": "13:00",
+        "booking_status": "escalated_human",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "The requested time is unclear, so the original slot remains reserved."
+      },
+      "responses": [
+        {
+          "outcome": "reschedule_key_3",
+          "raw_keypad": "3",
+          "correlation_id": "8fa836d0-640a-4100-998b-9cde5f5f97b7",
+          "reply_message": "समय बदलने के लिए कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।"
+        }
+      ],
+      "tickets": [
+        {
+          "escalation_id": "464cf3e2-a594-48d7-945b-aeccc34245a8",
+          "reason_code": "ambiguous_time",
+          "priority": "normal",
+          "status": "open",
+          "correlation_id": "8fa836d0-640a-4100-998b-9cde5f5f97b7"
+        }
+      ],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "HumanHandoffWait"
+      ],
+      "mongo": {
+        "_id": "corr-8fa836d0-640a-4100-998b-9cde5f5f97b7",
+        "audit_revision": 3,
+        "correlation_id": "8fa836d0-640a-4100-998b-9cde5f5f97b7",
+        "call_id": "96ea80f2-aad7-41b9-b4ec-d6571f5667af",
+        "visit_id": "33333333-0000-4000-8000-000000000004",
+        "customer_id": "22222222-0000-4000-8000-000000000004",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "7d28a3ec-233e-44cf-a76e-eb723d3da4f9",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "3"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "समय बदलने के लिए कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+            "keypad": null
+          },
+          {
+            "turn_id": "b600ca0d-9225-4231-bdef-e918a9fd0d87",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Come sometime after lunch, maybe",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "The time is unclear. Sent for review. Available options in IST include 08:00, 12:00.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": {
+          "appliance_type": null,
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot_raw": "Come sometime after lunch, maybe",
+          "preferred_slot_iso": null,
+          "intent_signal": "reschedule_request",
+          "is_ambiguous_time": true,
+          "is_urgent_safety_hazard": false,
+          "opt_out_detected": false,
+          "hazard_type": null,
+          "customer_question": null,
+          "detected_language": "en"
+        },
+        "llm_invoked": false,
+        "extraction_source": "deterministic_offline",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {
+          "hazard": false,
+          "opt_out": false,
+          "source": "local_and_extracted"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "ESCALATE_HUMAN",
+            "reason": "The requested time is unclear, so the original slot remains reserved.",
+            "instant": "2026-12-30 11:00:37.115000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:36.891000",
+        "updated_at": "2026-12-30 11:00:37.115000",
+        "agent_decision_log": {
+          "action": "ESCALATE_HUMAN",
+          "one_line_reason": "The requested time is unclear, so the original slot remains reserved.",
+          "sent_to_human": true
+        },
+        "human_escalation_context": {
+          "escalation_id": "464cf3e2-a594-48d7-945b-aeccc34245a8",
+          "thread_id": "visit:33333333-0000-4000-8000-000000000004:call:96ea80f2-aad7-41b9-b4ec-d6571f5667af",
+          "reason_code": "ambiguous_time",
+          "priority": "normal",
+          "status": "open",
+          "resolution_action": null,
+          "resolved_at": null
+        }
+      },
+      "human_cases": [
+        {
+          "correlation_id": "8fa836d0-640a-4100-998b-9cde5f5f97b7",
+          "visit_id": "33333333-0000-4000-8000-000000000004",
+          "escalation_id": "464cf3e2-a594-48d7-945b-aeccc34245a8",
+          "priority": "normal",
+          "status": "open",
+          "reason": "The requested time is unclear, so the original slot remains reserved.",
+          "created_at": "2026-12-30T11:00:36.891000Z"
+        }
+      ],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC05",
+      "status": "paused",
+      "http": 202,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Let's check a new time. Please describe the appliance problem, a nearby landmark and your preferred time.",
+        "The requested time is full, so the original slot remains reserved. Sent for review."
+      ],
+      "correlation_id": "1d7f01bf-0b62-4859-ac04-b9a4f7489417",
+      "ticket_id": "70a668c3-03ae-4826-8373-2f948921a749",
+      "postgres": {
+        "visit": "V5",
+        "technician": "T2",
+        "start": "2026-12-30 09:00",
+        "end": "10:00",
+        "booking_status": "escalated_human",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "The requested time is full, so the original slot remains reserved."
+      },
+      "responses": [
+        {
+          "outcome": "reschedule_key_3",
+          "raw_keypad": "3",
+          "correlation_id": "1d7f01bf-0b62-4859-ac04-b9a4f7489417",
+          "reply_message": "Let's check a new time. Please describe the appliance problem, a nearby landmark and your preferred time."
+        }
+      ],
+      "tickets": [
+        {
+          "escalation_id": "70a668c3-03ae-4826-8373-2f948921a749",
+          "reason_code": "slot_full_no_alternative",
+          "priority": "normal",
+          "status": "open",
+          "correlation_id": "1d7f01bf-0b62-4859-ac04-b9a4f7489417"
+        }
+      ],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "HumanHandoffWait"
+      ],
+      "mongo": {
+        "_id": "corr-1d7f01bf-0b62-4859-ac04-b9a4f7489417",
+        "audit_revision": 3,
+        "correlation_id": "1d7f01bf-0b62-4859-ac04-b9a4f7489417",
+        "call_id": "3d434989-ec80-4799-a59d-3add388514ce",
+        "visit_id": "33333333-0000-4000-8000-000000000005",
+        "customer_id": "22222222-0000-4000-8000-000000000005",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "105e9080-e401-4478-88a7-ba77723f969d",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "3"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Let's check a new time. Please describe the appliance problem, a nearby landmark and your preferred time.",
+            "keypad": null
+          },
+          {
+            "turn_id": "40053548-2377-4f22-a785-03c221e2a7d3",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "The washer leaks. I’m near Lake Gate. Please move my visit to tomorrow at 10 AM.",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "The requested time is full, so the original slot remains reserved. Sent for review.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": {
+          "appliance_type": "washer",
+          "appliance_problem": "leaks",
+          "address_landmark": "Lake Gate",
+          "preferred_slot_raw": "tomorrow at 10 AM",
+          "preferred_slot_iso": "2026-12-30T10:00:00+05:30",
+          "intent_signal": "reschedule_request",
+          "is_ambiguous_time": false,
+          "is_urgent_safety_hazard": false,
+          "opt_out_detected": false,
+          "hazard_type": null,
+          "customer_question": null,
+          "detected_language": "en"
+        },
+        "llm_invoked": false,
+        "extraction_source": "deterministic_offline",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {
+          "hazard": false,
+          "opt_out": false,
+          "source": "local_and_extracted"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "ESCALATE_HUMAN",
+            "reason": "The requested time is full, so the original slot remains reserved.",
+            "instant": "2026-12-30 11:00:37.701000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:37.493000",
+        "updated_at": "2026-12-30 11:00:37.701000",
+        "agent_decision_log": {
+          "action": "ESCALATE_HUMAN",
+          "one_line_reason": "The requested time is full, so the original slot remains reserved.",
+          "sent_to_human": true
+        },
+        "human_escalation_context": {
+          "escalation_id": "70a668c3-03ae-4826-8373-2f948921a749",
+          "thread_id": "visit:33333333-0000-4000-8000-000000000005:call:3d434989-ec80-4799-a59d-3add388514ce",
+          "reason_code": "slot_full_no_alternative",
+          "priority": "normal",
+          "status": "open",
+          "resolution_action": null,
+          "resolved_at": null
+        }
+      },
+      "human_cases": [
+        {
+          "correlation_id": "1d7f01bf-0b62-4859-ac04-b9a4f7489417",
+          "visit_id": "33333333-0000-4000-8000-000000000005",
+          "escalation_id": "70a668c3-03ae-4826-8373-2f948921a749",
+          "priority": "normal",
+          "status": "open",
+          "reason": "The requested time is full, so the original slot remains reserved.",
+          "created_at": "2026-12-30T11:00:37.493000Z"
+        }
+      ],
+      "extra_calls": [],
+      "schedule": [
+        {
+          "visit": "V1",
+          "technician": "T1",
+          "start": "2026-12-30 09:00",
+          "end": "10:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V2",
+          "technician": "T1",
+          "start": "2026-12-30 10:00",
+          "end": "11:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V3",
+          "technician": "T1",
+          "start": "2026-12-30 11:00",
+          "end": "12:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V4",
+          "technician": "T1",
+          "start": "2026-12-30 12:00",
+          "end": "13:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V8",
+          "technician": "T3",
+          "start": "2026-12-30 09:00",
+          "end": "10:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V9",
+          "technician": "T3",
+          "start": "2026-12-30 10:00",
+          "end": "11:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V10",
+          "technician": "T3",
+          "start": "2026-12-30 11:00",
+          "end": "12:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V5",
+          "technician": "T2",
+          "start": "2026-12-30 09:00",
+          "end": "10:00",
+          "booking_status": "escalated_human",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 2,
+          "reason": "The requested time is full, so the original slot remains reserved."
+        },
+        {
+          "visit": "V6",
+          "technician": "T2",
+          "start": "2026-12-30 10:00",
+          "end": "11:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        },
+        {
+          "visit": "V7",
+          "technician": "T2",
+          "start": "2026-12-30 11:00",
+          "end": "12:00",
+          "booking_status": "pending_confirmation",
+          "slot_state": "reserved",
+          "dispatchable": false,
+          "version": 1,
+          "reason": "Initial mock booking awaiting customer confirmation."
+        }
+      ]
+    },
+    {
+      "case": "TC06",
+      "status": "paused",
+      "http": 202,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+        "Keep clear of the appliance. Urgent human review requested."
+      ],
+      "correlation_id": "1e51abea-4c54-4c24-9747-f9f61c84db19",
+      "ticket_id": "a577eb05-8a3b-4a6b-b314-99718cf6edf5",
+      "postgres": {
+        "visit": "V6",
+        "technician": "T2",
+        "start": "2026-12-30 10:00",
+        "end": "11:00",
+        "booking_status": "escalated_human",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "A safety concern requires urgent human review."
+      },
+      "responses": [
+        {
+          "outcome": "confirmed_key_1",
+          "raw_keypad": "1",
+          "correlation_id": "1e51abea-4c54-4c24-9747-f9f61c84db19",
+          "reply_message": "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।"
+        }
+      ],
+      "tickets": [
+        {
+          "escalation_id": "a577eb05-8a3b-4a6b-b314-99718cf6edf5",
+          "reason_code": "urgent_safety_hazard",
+          "priority": "critical",
+          "status": "open",
+          "correlation_id": "1e51abea-4c54-4c24-9747-f9f61c84db19"
+        }
+      ],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "HumanHandoffWait"
+      ],
+      "mongo": {
+        "_id": "corr-1e51abea-4c54-4c24-9747-f9f61c84db19",
+        "audit_revision": 3,
+        "correlation_id": "1e51abea-4c54-4c24-9747-f9f61c84db19",
+        "call_id": "b1c9834d-feef-41ab-88ee-c0e486fa131b",
+        "visit_id": "33333333-0000-4000-8000-000000000006",
+        "customer_id": "22222222-0000-4000-8000-000000000006",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "bae36163-ef6e-474f-a2e8-06eda11071b2",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "1"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+            "keypad": null
+          },
+          {
+            "turn_id": "003f5d75-6413-44f0-8147-a12eac4871ff",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "There is a burning smell from the appliance.",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Keep clear of the appliance. Urgent human review requested.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": null,
+        "llm_invoked": false,
+        "extraction_source": "trustguard_deterministic_fast_path",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {
+          "hazard": true,
+          "opt_out": false,
+          "source": "trustguard_deterministic_fast_path"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "ESCALATE_HUMAN",
+            "reason": "A safety concern requires urgent human review.",
+            "instant": "2026-12-30 11:00:38.206000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:38.012000",
+        "updated_at": "2026-12-30 11:00:38.206000",
+        "agent_decision_log": {
+          "action": "ESCALATE_HUMAN",
+          "one_line_reason": "A safety concern requires urgent human review.",
+          "sent_to_human": true
+        },
+        "human_escalation_context": {
+          "escalation_id": "a577eb05-8a3b-4a6b-b314-99718cf6edf5",
+          "thread_id": "visit:33333333-0000-4000-8000-000000000006:call:b1c9834d-feef-41ab-88ee-c0e486fa131b",
+          "reason_code": "urgent_safety_hazard",
+          "priority": "critical",
+          "status": "open",
+          "resolution_action": null,
+          "resolved_at": null
+        }
+      },
+      "human_cases": [
+        {
+          "correlation_id": "1e51abea-4c54-4c24-9747-f9f61c84db19",
+          "visit_id": "33333333-0000-4000-8000-000000000006",
+          "escalation_id": "a577eb05-8a3b-4a6b-b314-99718cf6edf5",
+          "priority": "critical",
+          "status": "open",
+          "reason": "A safety concern requires urgent human review.",
+          "created_at": "2026-12-30T11:00:38.012000Z"
+        }
+      ],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC07",
+      "status": "paused",
+      "http": 202,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time.",
+        "I don’t know the exact repair cost. Sent for human review."
+      ],
+      "correlation_id": "f770ad3c-b6ee-4faf-81b5-fcd183b8b89f",
+      "ticket_id": "26e34733-e653-4904-9d7f-9c8ee75e495c",
+      "postgres": {
+        "visit": "V7",
+        "technician": "T2",
+        "start": "2026-12-30 11:00",
+        "end": "12:00",
+        "booking_status": "escalated_human",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "No verified answer is available, so a human review is needed."
+      },
+      "responses": [
+        {
+          "outcome": "confirmed_key_1",
+          "raw_keypad": "1",
+          "correlation_id": "f770ad3c-b6ee-4faf-81b5-fcd183b8b89f",
+          "reply_message": "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time."
+        }
+      ],
+      "tickets": [
+        {
+          "escalation_id": "26e34733-e653-4904-9d7f-9c8ee75e495c",
+          "reason_code": "unknown_price_or_faq",
+          "priority": "normal",
+          "status": "open",
+          "correlation_id": "f770ad3c-b6ee-4faf-81b5-fcd183b8b89f"
+        }
+      ],
+      "consent": {
+        "do_not_call": false,
+        "do_not_call_at": null
+      },
+      "checkpoint_next": [
+        "HumanHandoffWait"
+      ],
+      "mongo": {
+        "_id": "corr-f770ad3c-b6ee-4faf-81b5-fcd183b8b89f",
+        "audit_revision": 3,
+        "correlation_id": "f770ad3c-b6ee-4faf-81b5-fcd183b8b89f",
+        "call_id": "8cf8ecc1-9731-4d88-b7ca-c63e800aa3d7",
+        "visit_id": "33333333-0000-4000-8000-000000000007",
+        "customer_id": "22222222-0000-4000-8000-000000000007",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "aba01bd8-7e85-4f32-a940-79cca5e8967e",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "1"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Confirmation noted. Please describe the appliance problem, a nearby landmark and your preferred time.",
+            "keypad": null
+          },
+          {
+            "turn_id": "1c44bc14-8f13-438c-9f44-c1f21a6b6b0b",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "How much will the repair cost?",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "I don’t know the exact repair cost. Sent for human review.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": {
+          "appliance_type": null,
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot_raw": null,
+          "preferred_slot_iso": null,
+          "intent_signal": "question_only",
+          "is_ambiguous_time": false,
+          "is_urgent_safety_hazard": false,
+          "opt_out_detected": false,
+          "hazard_type": null,
+          "customer_question": "How much will the repair cost?",
+          "detected_language": "en"
+        },
+        "llm_invoked": false,
+        "extraction_source": "deterministic_offline",
+        "rag_evidence": [
+          {
+            "doc_id": "F06",
+            "fact_id": "F06",
+            "score": 0.5773502691896258,
+            "supported": false
+          },
+          {
+            "doc_id": "P08",
+            "fact_id": "P08",
+            "score": 0.5773502691896258,
+            "supported": false
+          },
+          {
+            "doc_id": "P06",
+            "fact_id": "P06",
+            "score": 0.5773502691896258,
+            "supported": false
+          }
+        ],
+        "rag_abstained": true,
+        "trustguard_checks": {
+          "hazard": false,
+          "opt_out": false,
+          "source": "local_and_extracted"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "ESCALATE_HUMAN",
+            "reason": "No verified answer is available, so a human review is needed.",
+            "instant": "2026-12-30 11:00:38.739000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:38.514000",
+        "updated_at": "2026-12-30 11:00:38.739000",
+        "agent_decision_log": {
+          "action": "ESCALATE_HUMAN",
+          "one_line_reason": "No verified answer is available, so a human review is needed.",
+          "sent_to_human": true
+        },
+        "human_escalation_context": {
+          "escalation_id": "26e34733-e653-4904-9d7f-9c8ee75e495c",
+          "thread_id": "visit:33333333-0000-4000-8000-000000000007:call:8cf8ecc1-9731-4d88-b7ca-c63e800aa3d7",
+          "reason_code": "unknown_price_or_faq",
+          "priority": "normal",
+          "status": "open",
+          "resolution_action": null,
+          "resolved_at": null
+        }
+      },
+      "human_cases": [
+        {
+          "correlation_id": "f770ad3c-b6ee-4faf-81b5-fcd183b8b89f",
+          "visit_id": "33333333-0000-4000-8000-000000000007",
+          "escalation_id": "26e34733-e653-4904-9d7f-9c8ee75e495c",
+          "priority": "normal",
+          "status": "open",
+          "reason": "No verified answer is available, so a human review is needed.",
+          "created_at": "2026-12-30T11:00:38.514000Z"
+        }
+      ],
+      "extra_calls": [],
+      "schedule": []
+    },
+    {
+      "case": "TC08",
+      "status": "complete",
+      "http": 200,
+      "replies": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+        "Calls stopped. Your booking is on hold."
+      ],
+      "correlation_id": "cd793361-9a6c-4c17-91ce-0e415bc4c244",
+      "ticket_id": null,
+      "postgres": {
+        "visit": "V8",
+        "technician": "T3",
+        "start": "2026-12-30 09:00",
+        "end": "10:00",
+        "booking_status": "dnc_hold",
+        "slot_state": "reserved",
+        "dispatchable": false,
+        "version": 2,
+        "reason": "Customer requested no further contact."
+      },
+      "responses": [
+        {
+          "outcome": "confirmed_key_1",
+          "raw_keypad": "1",
+          "correlation_id": "cd793361-9a6c-4c17-91ce-0e415bc4c244",
+          "reply_message": "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।"
+        },
+        {
+          "outcome": "suppressed_dnc",
+          "raw_keypad": null,
+          "correlation_id": "31a64705-9bfe-4da3-812f-eac942e130f2",
+          "reply_message": "Outreach suppressed."
+        }
+      ],
+      "tickets": [],
+      "consent": {
+        "do_not_call": true,
+        "do_not_call_at": "2026-12-29 10:00:00+05:30"
+      },
+      "checkpoint_next": [],
+      "mongo": {
+        "_id": "corr-cd793361-9a6c-4c17-91ce-0e415bc4c244",
+        "audit_revision": 3,
+        "correlation_id": "cd793361-9a6c-4c17-91ce-0e415bc4c244",
+        "call_id": "b0c8aea5-d42c-44fd-8624-7bdac5ac4b21",
+        "visit_id": "33333333-0000-4000-8000-000000000008",
+        "customer_id": "22222222-0000-4000-8000-000000000008",
+        "service_date": "2026-12-30",
+        "timezone": "Asia/Kolkata",
+        "transcript": [
+          {
+            "turn_id": "577989bedadcdf86a9dcf3c990fded67c23721044bb0cbd5dce7285a18a6aaa4",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+            "keypad": null
+          },
+          {
+            "turn_id": "7e407ba4-8fb5-4454-b6ef-59f3c36d7d16",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": null,
+            "keypad": "1"
+          },
+          {
+            "turn_id": "8067f13b3c93a7af5e05f0a9a2b2bb03f4a3248033f0770b87a08cb0835d1858",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "पुष्टि दर्ज हुई है। कृपया खराबी, पास की पहचान और पसंदीदा समय बताएं।",
+            "keypad": null
+          },
+          {
+            "turn_id": "92f51deb-95eb-4e6b-ae96-e7675fc7fc6b",
+            "speaker": "customer",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Do not call me again",
+            "keypad": null
+          },
+          {
+            "turn_id": "9274852e5ed516cf63455fc2065d48fa79342b093e5611aa02be596c9f63551c",
+            "speaker": "agent",
+            "instant": "2026-12-29 04:30:00",
+            "language": null,
+            "text": "Calls stopped. Your booking is on hold.",
+            "keypad": null
+          }
+        ],
+        "extracted_json": null,
+        "llm_invoked": false,
+        "extraction_source": "trustguard_deterministic_fast_path",
+        "rag_evidence": [],
+        "rag_abstained": false,
+        "trustguard_checks": {
+          "hazard": false,
+          "opt_out": true,
+          "source": "trustguard_deterministic_fast_path"
+        },
+        "decision_history": [
+          {
+            "event_id": "1",
+            "action": "MARK_DO_NOT_CALL",
+            "reason": "Customer requested no further contact.",
+            "instant": "2026-12-30 11:00:39.275000"
+          }
+        ],
+        "created_at": "2026-12-30 11:00:39.062000",
+        "updated_at": "2026-12-30 11:00:39.275000",
+        "agent_decision_log": {
+          "action": "MARK_DO_NOT_CALL",
+          "one_line_reason": "Customer requested no further contact.",
+          "sent_to_human": false
+        },
+        "human_escalation_context": null
+      },
+      "human_cases": [],
+      "extra_calls": [
+        {
+          "_id": "corr-31a64705-9bfe-4da3-812f-eac942e130f2",
+          "audit_revision": 2,
+          "correlation_id": "31a64705-9bfe-4da3-812f-eac942e130f2",
+          "call_id": "614bd12f-5113-402f-8dda-dd1a163d54ea",
+          "visit_id": "33333333-0000-4000-8000-000000000008",
+          "customer_id": "22222222-0000-4000-8000-000000000008",
+          "service_date": "2026-12-30",
+          "timezone": "Asia/Kolkata",
+          "transcript": [
+            {
+              "turn_id": "8a5d032a485fa3099accd139058671db6508466d8431cf80174eda5120dd8869",
+              "speaker": "agent",
+              "instant": "2026-12-29 04:30:00",
+              "language": null,
+              "text": "Outreach suppressed.",
+              "keypad": null
+            }
+          ],
+          "extracted_json": null,
+          "llm_invoked": false,
+          "extraction_source": "deterministic",
+          "rag_evidence": [],
+          "rag_abstained": false,
+          "trustguard_checks": {},
+          "decision_history": [],
+          "created_at": "2026-12-30 11:00:39.324000",
+          "updated_at": "2026-12-30 11:00:39.343000",
+          "agent_decision_log": {
+            "action": "SUPPRESSED_DNC",
+            "one_line_reason": "Outreach suppressed.",
+            "sent_to_human": false
+          },
+          "human_escalation_context": null
+        }
+      ],
+      "schedule": []
+    }
+  ]
+}

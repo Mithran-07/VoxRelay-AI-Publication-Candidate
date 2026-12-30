@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "mock_only": true,
+    "timezone": "Asia/Kolkata",
+    "service_day_offset_days": 1,
+    "operating_hours_ist": {
+      "start": "08:00",
+      "end": "20:00"
+    },
+    "appointment_duration_minutes": 60,
+    "offer_lifetime_minutes": 15,
+    "ivr_prompt_exact": "Press 1 to confirm tomorrow\u2019s visit, 2 to cancel, 3 to reschedule."
+  },
+  "technicians": [
+    {
+      "alias": "T1",
+      "technician_id": "11111111-0000-4000-8000-000000000001",
+      "full_name": "Asha Nair",
+      "specialization": "multi_appliance",
+      "supported_appliances": ["washer", "ac", "fridge", "microwave"],
+      "active": true
+    },
+    {
+      "alias": "T2",
+      "technician_id": "11111111-0000-4000-8000-000000000002",
+      "full_name": "Ravi Verma",
+      "specialization": "multi_appliance",
+      "supported_appliances": ["washer", "ac", "fridge", "microwave"],
+      "active": true
+    },
+    {
+      "alias": "T3",
+      "technician_id": "11111111-0000-4000-8000-000000000003",
+      "full_name": "Meera Joshi",
+      "specialization": "multi_appliance",
+      "supported_appliances": ["washer", "ac", "fridge", "microwave"],
+      "active": true
+    }
+  ],
+  "customers": [
+    {"alias": "C01", "customer_id": "22222222-0000-4000-8000-000000000001", "full_name": "Aarav Sharma", "phone_e164": "+910000000001", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C02", "customer_id": "22222222-0000-4000-8000-000000000002", "full_name": "Priya Patel", "phone_e164": "+910000000002", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C03", "customer_id": "22222222-0000-4000-8000-000000000003", "full_name": "Rohan Gupta", "phone_e164": "+910000000003", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C04", "customer_id": "22222222-0000-4000-8000-000000000004", "full_name": "Neha Singh", "phone_e164": "+910000000004", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C05", "customer_id": "22222222-0000-4000-8000-000000000005", "full_name": "Vikram Rao", "phone_e164": "+910000000005", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C06", "customer_id": "22222222-0000-4000-8000-000000000006", "full_name": "Kavita Iyer", "phone_e164": "+910000000006", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C07", "customer_id": "22222222-0000-4000-8000-000000000007", "full_name": "Siddharth Menon", "phone_e164": "+910000000007", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C08", "customer_id": "22222222-0000-4000-8000-000000000008", "full_name": "Ananya Das", "phone_e164": "+910000000008", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C09", "customer_id": "22222222-0000-4000-8000-000000000009", "full_name": "Karan Malhotra", "phone_e164": "+910000000009", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C10", "customer_id": "22222222-0000-4000-8000-000000000010", "full_name": "Pooja Kulkarni", "phone_e164": "+910000000010", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C11", "customer_id": "22222222-0000-4000-8000-000000000011", "full_name": "Deepak Tiwari", "phone_e164": "+910000000011", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C12", "customer_id": "22222222-0000-4000-8000-000000000012", "full_name": "Sunita Yadav", "phone_e164": "+910000000012", "preferred_language": "hi", "do_not_call": false},
+    {"alias": "C13", "customer_id": "22222222-0000-4000-8000-000000000013", "full_name": "Arjun Mehta", "phone_e164": "+910000000013", "preferred_language": "en", "do_not_call": false},
+    {"alias": "C14", "customer_id": "22222222-0000-4000-8000-000000000014", "full_name": "Meenakshi Bose", "phone_e164": "+910000000014", "preferred_language": "hi", "do_not_call": false}
+  ],
+  "visits": [
+    {"alias": "V1", "visit_id": "33333333-0000-4000-8000-000000000001", "customer_alias": "C01", "technician_alias": "T1", "start_time_ist": "09:00", "end_time_ist": "10:00", "appliance_type": "washer", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000001"},
+    {"alias": "V2", "visit_id": "33333333-0000-4000-8000-000000000002", "customer_alias": "C02", "technician_alias": "T1", "start_time_ist": "10:00", "end_time_ist": "11:00", "appliance_type": "ac", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000002"},
+    {"alias": "V3", "visit_id": "33333333-0000-4000-8000-000000000003", "customer_alias": "C03", "technician_alias": "T1", "start_time_ist": "11:00", "end_time_ist": "12:00", "appliance_type": "fridge", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000003"},
+    {"alias": "V4", "visit_id": "33333333-0000-4000-8000-000000000004", "customer_alias": "C04", "technician_alias": "T1", "start_time_ist": "12:00", "end_time_ist": "13:00", "appliance_type": "microwave", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000004"},
+    {"alias": "V5", "visit_id": "33333333-0000-4000-8000-000000000005", "customer_alias": "C05", "technician_alias": "T2", "start_time_ist": "09:00", "end_time_ist": "10:00", "appliance_type": "washer", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000005"},
+    {"alias": "V6", "visit_id": "33333333-0000-4000-8000-000000000006", "customer_alias": "C06", "technician_alias": "T2", "start_time_ist": "10:00", "end_time_ist": "11:00", "appliance_type": "ac", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000006"},
+    {"alias": "V7", "visit_id": "33333333-0000-4000-8000-000000000007", "customer_alias": "C07", "technician_alias": "T2", "start_time_ist": "11:00", "end_time_ist": "12:00", "appliance_type": "fridge", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000007"},
+    {"alias": "V8", "visit_id": "33333333-0000-4000-8000-000000000008", "customer_alias": "C08", "technician_alias": "T3", "start_time_ist": "09:00", "end_time_ist": "10:00", "appliance_type": "microwave", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000008"},
+    {"alias": "V9", "visit_id": "33333333-0000-4000-8000-000000000009", "customer_alias": "C09", "technician_alias": "T3", "start_time_ist": "10:00", "end_time_ist": "11:00", "appliance_type": "washer", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000009"},
+    {"alias": "V10", "visit_id": "33333333-0000-4000-8000-000000000010", "customer_alias": "C10", "technician_alias": "T3", "start_time_ist": "11:00", "end_time_ist": "12:00", "appliance_type": "ac", "appliance_problem": null, "address_landmark": null, "booking_status": "pending_confirmation", "correlation_id": "55555555-0000-4000-8000-000000000010"}
+  ],
+  "waiting_list": [
+    {
+      "alias": "W1",
+      "waitlist_id": "44444444-0000-4000-8000-000000000001",
+      "customer_alias": "C11",
+      "priority_rank": 1,
+      "preferred_start_ist": "09:00",
+      "preferred_end_ist": "17:00",
+      "appliance_type": "ac",
+      "appliance_problem": "AC cooling weak since yesterday",
+      "address_landmark": "Near Metro Gate 2",
+      "status": "waiting",
+      "mock_customer_accepted": false
+    },
+    {
+      "alias": "W2",
+      "waitlist_id": "44444444-0000-4000-8000-000000000002",
+      "customer_alias": "C12",
+      "priority_rank": 2,
+      "preferred_start_ist": "09:00",
+      "preferred_end_ist": "17:00",
+      "appliance_type": "washer",
+      "appliance_problem": "Spin cycle vibrates loudly",
+      "address_landmark": "Opposite Central Park",
+      "status": "waiting",
+      "mock_customer_accepted": false
+    },
+    {
+      "alias": "W3",
+      "waitlist_id": "44444444-0000-4000-8000-000000000003",
+      "customer_alias": "C13",
+      "priority_rank": 3,
+      "preferred_start_ist": "09:00",
+      "preferred_end_ist": "17:00",
+      "appliance_type": "fridge",
+      "appliance_problem": "Freezer frost buildup",
+      "address_landmark": "Beside City Hospital",
+      "status": "waiting",
+      "mock_customer_accepted": false
+    },
+    {
+      "alias": "W4",
+      "waitlist_id": "44444444-0000-4000-8000-000000000004",
+      "customer_alias": "C14",
+      "priority_rank": 4,
+      "preferred_start_ist": "09:00",
+      "preferred_end_ist": "17:00",
+      "appliance_type": "microwave",
+      "appliance_problem": "Turntable not rotating",
+      "address_landmark": "Near Post Office Square",
+      "status": "waiting",
+      "mock_customer_accepted": false
+    }
+  ]
+}

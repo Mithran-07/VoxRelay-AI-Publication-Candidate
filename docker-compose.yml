@@ -1,0 +1,52 @@
+name: voxrelay-ai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: voxrelay_ai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${VOXRELAY_PG_USER:?Set VOXRELAY_PG_USER in local gitignored .env}
+      POSTGRES_PASSWORD: ${VOXRELAY_PG_PASSWORD:?Set VOXRELAY_PG_PASSWORD in local gitignored .env}
+      POSTGRES_DB: ${VOXRELAY_PG_DB:-voxrelay}
+      TZ: Asia/Kolkata
+    ports:
+      - "127.0.0.1:${VOXRELAY_PG_PORT:-5439}:5432"
+    volumes:
+      - voxrelay_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  mongodb:
+    image: mongo:8
+    container_name: voxrelay_ai_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${VOXRELAY_MONGO_USER:?Set VOXRELAY_MONGO_USER in local gitignored .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${VOXRELAY_MONGO_PASSWORD:?Set VOXRELAY_MONGO_PASSWORD in local gitignored .env}
+      MONGO_INITDB_DATABASE: ${VOXRELAY_MONGO_DB:-voxrelay}
+      TZ: Asia/Kolkata
+    ports:
+      - "127.0.0.1:${VOXRELAY_MONGO_PORT:-27019}:27017"
+    volumes:
+      - voxrelay_mongo_data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  voxrelay_pg_data:
+    name: voxrelay_ai_pg_data
+  voxrelay_mongo_data:
+    name: voxrelay_ai_mongo_data

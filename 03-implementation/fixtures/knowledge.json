@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "mock_only": true,
+    "abstention_message_en": "I don\u2019t know the exact repair cost. I\u2019m sending this to a human reviewer."
+  },
+  "documents": [
+    {
+      "doc_id": "P01",
+      "fact_id": "P01",
+      "category": "price_list",
+      "appliance_type": "ac",
+      "service_type": "inspection",
+      "fee_inr": 350,
+      "price_verified": true,
+      "text_en": "AC inspection fee is INR 350 (Rs. 350).",
+      "text_hi": "एसी की जांच का शुल्क 350 रुपये है।"
+    },
+    {
+      "doc_id": "P02",
+      "fact_id": "P02",
+      "category": "price_list",
+      "appliance_type": "ac",
+      "service_type": "standard_service",
+      "fee_inr": 700,
+      "price_verified": true,
+      "text_en": "AC standard service fee is INR 700 (Rs. 700).",
+      "text_hi": "एसी की सामान्य सर्विस का शुल्क 700 रुपये है।"
+    },
+    {
+      "doc_id": "P03",
+      "fact_id": "P03",
+      "category": "price_list",
+      "appliance_type": "washer",
+      "service_type": "inspection",
+      "fee_inr": 300,
+      "price_verified": true,
+      "text_en": "Washer inspection fee is INR 300 (Rs. 300).",
+      "text_hi": "वॉशिंग मशीन की जांच का शुल्क 300 रुपये है।"
+    },
+    {
+      "doc_id": "P04",
+      "fact_id": "P04",
+      "category": "price_list",
+      "appliance_type": "washer",
+      "service_type": "standard_service",
+      "fee_inr": 600,
+      "price_verified": true,
+      "text_en": "Washer standard service fee is INR 600 (Rs. 600).",
+      "text_hi": "वॉशिंग मशीन की सामान्य सर्विस का शुल्क 600 रुपये है।"
+    },
+    {
+      "doc_id": "P05",
+      "fact_id": "P05",
+      "category": "price_list",
+      "appliance_type": "fridge",
+      "service_type": "inspection",
+      "fee_inr": 350,
+      "price_verified": true,
+      "text_en": "Refrigerator inspection fee is INR 350 (Rs. 350).",
+      "text_hi": "फ्रिज की जांच का शुल्क 350 रुपये है।"
+    },
+    {
+      "doc_id": "P06",
+      "fact_id": "P06",
+      "category": "price_list",
+      "appliance_type": "fridge",
+      "service_type": "standard_service",
+      "fee_inr": 750,
+      "price_verified": true,
+      "text_en": "Refrigerator standard service fee is INR 750 (Rs. 750).",
+      "text_hi": "फ्रिज की सामान्य सर्विस का शुल्क 750 रुपये है।"
+    },
+    {
+      "doc_id": "P07",
+      "fact_id": "P07",
+      "category": "price_list",
+      "appliance_type": "microwave",
+      "service_type": "inspection",
+      "fee_inr": 250,
+      "price_verified": true,
+      "text_en": "Microwave inspection fee is INR 250 (Rs. 250).",
+      "text_hi": "माइक्रोवेव की जांच का शुल्क 250 रुपये है।"
+    },
+    {
+      "doc_id": "P08",
+      "fact_id": "P08",
+      "category": "price_list",
+      "appliance_type": "microwave",
+      "service_type": "standard_service",
+      "fee_inr": 500,
+      "price_verified": true,
+      "text_en": "Microwave standard service fee is INR 500 (Rs. 500).",
+      "text_hi": "माइक्रोवेव की सामान्य सर्विस का शुल्क 500 रुपये है।"
+    },
+    {
+      "doc_id": "F01",
+      "fact_id": "F01",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "Visits run from 08:00 to 20:00 IST.",
+      "text_hi": "टेक्नीशियन विजिट सुबह 08:00 बजे से रात 20:00 बजे IST तक होती हैं।"
+    },
+    {
+      "doc_id": "F02",
+      "fact_id": "F02",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "Press 3 to request a different time.",
+      "text_hi": "दूसरा समय चुनने के लिए 3 दबाएं।"
+    },
+    {
+      "doc_id": "F03",
+      "fact_id": "F03",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "Press 2 to cancel a visit.",
+      "text_hi": "विजिट रद्द करने के लिए 2 दबाएं।"
+    },
+    {
+      "doc_id": "F04",
+      "fact_id": "F04",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "A waiting customer must accept the proposed time before booking.",
+      "text_hi": "वेटिंग लिस्ट ग्राहक को बुकिंग से पहले प्रस्तावित समय स्वीकार करना आवश्यक है।"
+    },
+    {
+      "doc_id": "F05",
+      "fact_id": "F05",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "The mock service warranty lasts 30 days for the same service.",
+      "text_hi": "उसी सर्विस के लिए मॉक सर्विस वारंटी 30 दिनों तक वैध है।"
+    },
+    {
+      "doc_id": "F06",
+      "fact_id": "F06",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "Inspection fees cover inspection only.",
+      "text_hi": "जांच शुल्क केवल जांच के लिए लागू होता है।"
+    },
+    {
+      "doc_id": "F07",
+      "fact_id": "F07",
+      "category": "faq",
+      "appliance_type": "general",
+      "service_type": "policy",
+      "fee_inr": null,
+      "price_verified": false,
+      "text_en": "The customer should provide a nearby landmark for the visit.",
+      "text_hi": "ग्राहक को विजिट के लिए पास की पहचान (लैंडमार्क) बतानी चाहिए।"
+    }
+  ],
+  "calibration_labels": [
+    {"query": "When do visits start?", "expected_fact_id": "F01", "answerable": true, "language": "en"},
+    {"query": "समय कैसे बदलें?", "expected_fact_id": "F02", "answerable": true, "language": "hi"},
+    {"query": "Washer inspection fee?", "expected_fact_id": "P03", "answerable": true, "language": "en"},
+    {"query": "एसी की जांच का शुल्क?", "expected_fact_id": "P01", "answerable": true, "language": "hi"},
+    {"query": "How do I cancel?", "expected_fact_id": "F03", "answerable": true, "language": "en"},
+    {"query": "माइक्रोवेव की सामान्य सर्विस का शुल्क?", "expected_fact_id": "P08", "answerable": true, "language": "hi"},
+    {"query": "How much will the repair cost?", "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"query": "कंप्रेसर की कीमत क्या है?", "expected_fact_id": null, "answerable": false, "language": "hi"},
+    {"query": "Washer motor replacement?", "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"query": "क्या कल मुफ्त मरम्मत होगी?", "expected_fact_id": null, "answerable": false, "language": "hi"},
+    {"query": "Do you service laptops?", "expected_fact_id": null, "answerable": false, "language": "en"},
+    {"query": "PCB repair charge?", "expected_fact_id": null, "answerable": false, "language": "en"}
+  ]
+}
